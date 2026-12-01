@@ -3,7 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="The Hawula guide: start a group, invite people, add and split bills, settle up, track spending as a couple, and see where the money goes.">
+  <meta name="description" content="The Hawula guide: sign in with Google, start a group, invite people with a link or QR code, split bills, set budgets, settle up with confirmed payments, and see where the money goes.">
+  <link rel="canonical" href="https://hawula.web.app/how-it-works/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hawula">
+  <meta property="og:title" content="How Hawula works">
+  <meta property="og:description" content="The Hawula guide: sign in with Google, start a group, invite people with a link or QR code, split bills, set budgets, settle up with confirmed payments, and see where the money goes.">
+  <meta property="og:url" content="https://hawula.web.app/how-it-works/">
+  <meta property="og:image" content="https://hawula.web.app/hawula-feature.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="color-scheme" content="dark">
   <title>How Hawula works | Hawula</title>
   <link rel="icon" href="../hawula-icon.png">
@@ -62,11 +72,20 @@
     footer a { color: var(--soft); margin-right: 16px; }
     footer a:hover { color: #fff; }
     [lang].pane[hidden] { display: none; }
+    html { overflow-x: hidden; }
+    .glows { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+    .shot { display: block; width: min(260px, 70%); height: auto; margin: 16px auto 4px; border-radius: 18px; border: 1px solid var(--line); }
+    .quick { margin-top: 22px; }
+    .totop { position: fixed; right: 16px; bottom: 16px; z-index: 5; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+             background: rgba(255,255,255,0.12); border: 1px solid var(--line); color: #fff; text-decoration: none; font-size: 1.3rem; backdrop-filter: blur(6px); }
+    .totop:hover, .totop:focus-visible { background: #fff; color: #0a1020; outline: none; }
   </style>
 </head>
 <body>
-<div class="glow a" aria-hidden="true"></div>
-<div class="glow b" aria-hidden="true"></div>
+<div class="glows" aria-hidden="true">
+  <div class="glow a"></div>
+  <div class="glow b"></div>
+</div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -103,10 +122,20 @@
         <a href="#en-settle">Settling up</a>
         <a href="#en-track">Couples &amp; families</a>
         <a href="#en-spending">Spending</a>
+        <a href="#en-budgets">Budgets</a>
         <a href="#en-history">History &amp; edits</a>
         <a href="#en-account">Account &amp; security</a>
         <a href="#en-faq">Questions</a>
       </nav>
+      <div class="card quick">
+        <h3>Quick start</h3>
+        <ol class="how">
+          <li><span><b>Sign in</b> with Google. One tap, no forms.</span></li>
+          <li><span>Tap <b>New group</b>, then <b>Invite</b> to share the link or QR code.</span></li>
+          <li><span>Tap <b>Add expense</b>: what it was for, the amount, who paid, who shares.</span></li>
+          <li><span>Tap <b>Settle up</b>. Pay however you like, tap <b>Mark as paid</b>, and the other person taps <b>Confirm received</b>.</span></li>
+        </ol>
+      </div>
     </div>
 
     <section class="sec" id="en-start">
@@ -119,6 +148,7 @@
           <li><span>Choose the currency the group's balances are counted in.</span></li>
           <li><span>Decide how the group works. For friends and flatmates, leave it as is and bills are split. For a couple or a family that only wants to record spending, switch on <b>Just track spending</b> (see <a href="#en-track">Couples &amp; families</a>).</span></li>
         </ol>
+        <img class="shot" src="img/signin.jpg" alt="The Hawula sign-in screen with a Continue with Google button" width="520" height="1161" loading="lazy" decoding="async">
       </div>
       <div class="card">
         <h3>Invite people</h3>
@@ -127,7 +157,9 @@
           <li><span>Share the invite through any app: WhatsApp, a message, email. It includes a link and a code.</span></li>
           <li><span>When your friend taps the link, Hawula opens and asks <b>Join this group?</b> with the group's name. One tap and they're in. If they don't have Hawula yet, the link takes them to Google Play first, then straight into the group after they install.</span></li>
           <li><span>No link? They can open Hawula, tap <b>Join with a code</b> and type the code in.</span></li>
+                  <li><span>Together in person? Show the QR code on the invite screen. They can scan it with their phone camera, or tap <b>Scan QR code</b> in Hawula.</span></li>
         </ol>
+        <img class="shot" src="img/group.jpg" alt="A group page showing balances, Settle up and Invite" width="520" height="1161" loading="lazy" decoding="async">
         <p class="tip">An invite works for 14 days. If it gets passed around too widely, open the group's menu and choose <b>Reset invite link</b>. The old code stops working at once and people already in the group stay.</p>
       </div>
     </section>
@@ -142,6 +174,7 @@
           <li><span>Choose who shares it. Tap a name to include them or leave them out.</span></li>
           <li><span>Tap save. Everyone's balance updates on its own, and the others are notified.</span></li>
         </ol>
+        <img class="shot" src="img/add.jpg" alt="The Add expense screen" width="520" height="1161" loading="lazy" decoding="async">
       </div>
       <div class="card">
         <h3>Four ways to split</h3>
@@ -172,12 +205,23 @@
           <li><span>Open the group and tap <b>Settle up</b>.</span></li>
           <li><span>Hawula shows the fewest payments that square everyone up.</span></li>
           <li><span>Pay however suits you: cash, bank transfer, card, an online wallet. Hawula doesn't move money itself.</span></li>
-          <li><span>The person who was paid taps <b>Mark as paid</b> so the balances catch up.</span></li>
+          <li><span>After paying, the payer taps <b>Mark as paid</b>. This sends a report to the person who was paid. The balances don't change yet.</span></li>
+          <li><span>The person who was paid gets a notification. Once they have checked their cash, bank or payment app, they tap <b>Confirm received</b> and the balances update. If it hasn't arrived, they tap <b>Not received</b> and can leave a reason.</span></li>
         </ol>
+        <img class="shot" src="img/settle.jpg" alt="The Settle up screen" width="520" height="1161" loading="lazy" decoding="async">
       </div>
       <div class="card">
         <h3>Prefer to see who owes whom directly?</h3>
         <p>Open the group's menu and turn off <b>Simplify debts</b>. Settle up then shows exactly who owes whom, with no shortcuts through other people.</p>
+      </div>
+      <div class="card">
+        <h3>Reminders and corrections</h3>
+        <p>Waiting for someone to confirm? Tap <b>Send reminder</b>. Reported by mistake? The payer can tap <b>Cancel report</b>. If someone paid you without reporting it, you can record it yourself with <b>Mark as received</b>.</p>
+      </div>
+      <div class="card">
+        <h3>Your overall balance</h3>
+        <p>The home screen adds up all your groups: <b>Overall, you get back</b> or <b>Overall, you owe</b>, with <b>Owed to you</b> and <b>You owe</b> underneath. Tap a group to open it.</p>
+        <img class="shot" src="img/home.jpg" alt="The home screen with the overall balance and your groups" width="520" height="1161" loading="lazy" decoding="async">
       </div>
     </section>
 
@@ -232,8 +276,29 @@
       </div>
     </section>
 
+    <section class="sec" id="en-budgets">
+      <h2>6. Budgets</h2>
+      <p>Set a limit for the week, month or year and watch it fill up as bills are added. Open a group and tap <b>Budgets</b>.</p>
+      <div class="card">
+        <h3>Set a budget</h3>
+        <ol class="how">
+          <li><span>Tap <b>Budgets</b>, then add a budget: <b>Weekly</b>, <b>Monthly</b> or <b>Yearly</b>, with an amount.</span></li>
+          <li><span>Choose <b>Repeats</b>: every week, every month or every year, so it starts again by itself. Or choose Doesn't repeat for a one-off budget.</span></li>
+          <li><span>Optionally set a <b>Last day</b>. Without one, the budget carries on.</span></li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Alerts</h3>
+        <p>When spending reaches the level set for the group, everyone in the group gets a notification, and again when it goes over the budget.</p>
+      </div>
+      <div class="card">
+        <h3>Budget history</h3>
+        <p><b>Budget history</b> shows how each past week, month or year ended, under or over budget. Filter by All, Weekly, Monthly or Yearly.</p>
+      </div>
+    </section>
+
     <section class="sec" id="en-history">
-      <h2>6. History and edits</h2>
+      <h2>7. History and edits</h2>
       <div class="card">
         <h3>Find a bill</h3>
         <ol class="how">
@@ -254,13 +319,25 @@
         <h3>Leaving a group, or removing someone</h3>
         <p>You can leave a group once your balance is zero, so settle up first. The group's history stays for everyone else, your name stays on past bills, and you can rejoin later with an invite. The owner can remove someone from the group's member list. Their past bills stay.</p>
       </div>
+      <div class="card">
+        <h3>Group notes</h3>
+        <p>Pin a note everyone can see: a hotel booking, a shopping list, a reminder. Open the group's <b>Notes</b>, tap <b>Add note</b> and write it. You can pick a colour for each one.</p>
+      </div>
+      <div class="card">
+        <h3>Members</h3>
+        <p>Open the group's menu and tap <b>Members</b> to see who is in the group. The owner can remove someone from here.</p>
+      </div>
+      <div class="card">
+        <h3>Export to a spreadsheet</h3>
+        <p>Need your records elsewhere? In the group, tap <b>Export</b> (or choose <b>Export to spreadsheet (CSV)</b> from the menu) to share the bills as a CSV file you can open in Excel or Google Sheets.</p>
+      </div>
     </section>
 
     <section class="sec" id="en-account">
-      <h2>7. Your account and security</h2>
+      <h2>8. Your account and security</h2>
       <div class="card">
         <h3>Notifications</h3>
-        <p>Under <b>Profile</b>, turn notifications on to hear when someone adds a bill with you or pays you back. If they're blocked in your phone's settings, Hawula tells you.</p>
+        <p>Under <b>Profile</b>, turn notifications on to hear what matters: a new bill with you, a payment to you, a payment reported to you or a reminder to confirm one, your payment confirmed or not received, a budget alert, and (for owners) someone joining through the invite link. Edits and deletes stay quiet. If notifications are blocked in your phone's settings, Hawula tells you.</p>
       </div>
       <div class="card">
         <h3>App lock</h3>
@@ -277,9 +354,9 @@
     </section>
 
     <section class="sec" id="en-faq">
-      <h2>8. Common questions</h2>
+      <h2>9. Common questions</h2>
       <details><summary>How is a bill split?</summary><p>Pick who shares it, then how: equally, by exact amounts, by percent, by shares, or by the items on a receipt. Hawula works out what each person owes the one who paid.</p></details>
-      <details><summary>How do I settle up?</summary><p>Open the group and tap Settle up. Hawula shows the fewest payments that square everyone up. Pay however suits you, then tap Mark as paid so the balances catch up.</p></details>
+      <details><summary>How do I settle up?</summary><p>Open the group and tap Settle up. Hawula shows the fewest payments that square everyone up. Pay however suits you, then tap Mark as paid. The person who was paid taps Confirm received, and then the balances update.</p></details>
       <details><summary>Can I add bills without signal?</summary><p>Yes. Bills and payments added without signal are kept on your phone and sent by themselves as soon as you're back online.</p></details>
       <details><summary>The invite link didn't open the group. What now?</summary><p>Ask for the code instead: open Hawula, tap Join with a code and type it in. If the code has stopped working, it may be older than 14 days or reset, so ask for a fresh invite.</p></details>
       <details><summary>Can a group switch between splitting and just tracking?</summary><p>Yes, the owner can change it any time from the group's menu. Bills added before the change keep the way they were recorded.</p></details>
@@ -300,10 +377,20 @@
         <a href="#si-settle">පියවීම</a>
         <a href="#si-track">යුවළ සහ පවුල්</a>
         <a href="#si-spending">වියදම්</a>
+        <a href="#si-budgets">අයවැය</a>
         <a href="#si-history">ඉතිහාසය සහ සංස්කරණ</a>
         <a href="#si-account">ගිණුම සහ ආරක්ෂාව</a>
         <a href="#si-faq">ප්‍රශ්න</a>
       </nav>
+      <div class="card quick">
+        <h3>ඉක්මන් ආරම්භය</h3>
+        <ol class="how">
+          <li><span><b>Google සමඟ ඇතුළු වන්න</b>. එක් තට්ටුවක්, පෝරම නැත.</span></li>
+          <li><span><b>නව කණ්ඩායම</b> තට්ටු කර, සබැඳිය හෝ QR කේතය බෙදාගැනීමට <b>ආරාධනා කරන්න</b> තට්ටු කරන්න.</span></li>
+          <li><span><b>වියදමක් එක් කරන්න</b> තට්ටු කරන්න: එය කුමකටද, මුදල, ගෙවූ අය, බෙදාගන්නා අය.</span></li>
+          <li><span><b>පියවන්න</b> තට්ටු කරන්න. ඔබට ඕනෑ ආකාරයට ගෙවා, <b>ගෙව්වා ලෙස සටහන් කරන්න</b> තට්ටු කරන්න; අනෙක් පුද්ගලයා <b>ලැබුණු බව තහවුරු කරන්න</b> තට්ටු කරයි.</span></li>
+        </ol>
+      </div>
     </div>
 
     <section class="sec" id="si-start">
@@ -316,6 +403,7 @@
           <li><span>කණ්ඩායමේ ශේෂ ගණන් කරන මුදල් වර්ගය තෝරන්න.</span></li>
           <li><span>කණ්ඩායම ක්‍රියා කරන ආකාරය තීරණය කරන්න. මිතුරන් හෝ නිවසේ අය සඳහා එලෙසම තැබුවොත් බිල් බෙදේ. වියදම් සටහන් කිරීමට පමණක් කැමති යුවළක් හෝ පවුලක් සඳහා <b>වියදම් පමණක් සටහන් කරන්න</b> ක්‍රියාත්මක කරන්න (<a href="#si-track">යුවළ සහ පවුල්</a> බලන්න).</span></li>
         </ol>
+        <img class="shot" src="img/signin.jpg" alt="Google සමඟ දිගටම යන්න බොත්තම සහිත Hawula ඇතුළු වීමේ තිරය" width="520" height="1161" loading="lazy" decoding="async">
       </div>
       <div class="card">
         <h3>අය ආරාධනා කරන්න</h3>
@@ -324,7 +412,9 @@
           <li><span>WhatsApp, පණිවිඩයක්, ඊමේල් වැනි ඕනෑම යෙදුමකින් ආරාධනාව බෙදාගන්න. එහි සබැඳියක් සහ කේතයක් ඇත.</span></li>
           <li><span>ඔබේ මිතුරා සබැඳිය තට්ටු කළ විට Hawula විවෘත වී කණ්ඩායමේ නම සමඟ <b>මෙම කණ්ඩායමට එක්වන්නද?</b> යනුවෙන් අසයි. එක් තට්ටුවකින් ඔවුන් ඇතුළු වේ. ඔවුන්ට තවම Hawula නැත්නම්, සබැඳිය මුලින් Google Play වෙත ගෙන යයි; ස්ථාපනය කළ පසු කෙලින්ම කණ්ඩායමට යයි.</span></li>
           <li><span>සබැඳියක් නැද්ද? ඔවුන්ට Hawula විවෘත කර <b>කේතයකින් එක්වන්න</b> තට්ටු කර කේතය ටයිප් කළ හැක.</span></li>
+                  <li><span>එකට සිටිනවාද? ආරාධනා තිරයේ ඇති QR කේතය පෙන්වන්න. ඔවුන්ට දුරකථන කැමරාවෙන් එය ස්කෑන් කළ හැක, නැතහොත් Hawula හි <b>QR කේතය ස්කෑන් කරන්න</b> තට්ටු කළ හැක.</span></li>
         </ol>
+        <img class="shot" src="img/group.jpg" alt="ශේෂ, පියවන්න සහ ආරාධනා කරන්න සහිත කණ්ඩායම් පිටුව" width="520" height="1161" loading="lazy" decoding="async">
         <p class="tip">ආරාධනාවක් දින 14ක් වලංගුයි. එය ඕනෑවට වඩා පැතිරුණොත්, කණ්ඩායමේ මෙනුවෙන් <b>ආරාධනා සබැඳිය යළි සකසන්න</b> තෝරන්න. පැරණි කේතය වහාම ක්‍රියා නොකරයි; දැනටමත් කණ්ඩායමේ සිටින අය රැඳේ.</p>
       </div>
     </section>
@@ -339,6 +429,7 @@
           <li><span>එය බෙදාගන්නේ කවුදැයි තෝරන්න. නමක් තට්ටු කර ඇතුළත් කරන්න හෝ ඉවත් කරන්න.</span></li>
           <li><span>සුරකින්න තට්ටු කරන්න. හැමෝගේම ශේෂය ඉබේම යාවත්කාලීන වන අතර අනෙක් අයට දැනුම් දෙයි.</span></li>
         </ol>
+        <img class="shot" src="img/add.jpg" alt="වියදමක් එක් කරන්න තිරය" width="520" height="1161" loading="lazy" decoding="async">
       </div>
       <div class="card">
         <h3>බෙදන ක්‍රම හතරක්</h3>
@@ -369,12 +460,23 @@
           <li><span>කණ්ඩායම විවෘත කර <b>පියවන්න</b> තට්ටු කරන්න.</span></li>
           <li><span>සියලු දෙනා පියවීමට අවශ්‍ය අවම ගෙවීම් Hawula පෙන්වයි.</span></li>
           <li><span>ඔබට ගැළපෙන ආකාරයට ගෙවන්න: මුදල්, බැංකු මාරුව, කාඩ්පත, ඔන්ලයින් ගෙවුම්. Hawula මුදල් ගෙනයාමක් කරන්නේ නැත.</span></li>
-          <li><span>ගෙවීම ලැබූ අය ශේෂ යාවත්කාලීන වීමට <b>ගෙවූ බව සලකුණු කරන්න</b> තට්ටු කරයි.</span></li>
+          <li><span>ගෙවීමෙන් පසු, ගෙවන්නා <b>ගෙව්වා ලෙස සටහන් කරන්න</b> තට්ටු කරයි. මෙය ගෙවීම ලැබූ අයට වාර්තාවක් යවයි. ශේෂ තවම වෙනස් නොවේ.</span></li>
+          <li><span>ගෙවීම ලැබූ අයට දැනුම්දීමක් ලැබේ. ඔවුන්ගේ මුදල්, බැංකුව හෝ ගෙවුම් යෙදුම පරීක්ෂා කළ පසු <b>ලැබුණු බව තහවුරු කරන්න</b> තට්ටු කරයි; එවිට ශේෂ යාවත්කාලීන වේ. එය ලැබී නැත්නම් <b>ලැබී නැත</b> තට්ටු කර හේතුවක් ලිවිය හැක.</span></li>
         </ol>
+        <img class="shot" src="img/settle.jpg" alt="පියවන්න තිරය" width="520" height="1161" loading="lazy" decoding="async">
       </div>
       <div class="card">
         <h3>කවුරුන් කාට ණයදැයි කෙලින්ම බැලීමට කැමතිද?</h3>
         <p>කණ්ඩායමේ මෙනුව විවෘත කර <b>ණය සරල කරන්න</b> අක්‍රිය කරන්න. එවිට පියවන්න මගින් වෙනත් අය හරහා කෙටිමං නැතිව කවුරුන් කාට ණයදැයි හරියටම පෙන්වයි.</p>
+      </div>
+      <div class="card">
+        <h3>මතක් කිරීම් සහ නිවැරදි කිරීම්</h3>
+        <p>කවුරුන් හෝ තහවුරු කරන තෙක් බලා සිටිනවාද? <b>මතක් කිරීමක් යවන්න</b> තට්ටු කරන්න. වැරදීමකින් වාර්තා කළාද? ගෙවන්නාට <b>වාර්තාව අවලංගු කරන්න</b> තට්ටු කළ හැක. වාර්තා නොකර කවුරුන් හෝ ඔබට ගෙවුවා නම්, <b>ලැබුණු ලෙස සටහන් කරන්න</b> මගින් ඔබටම සටහන් කළ හැක.</p>
+      </div>
+      <div class="card">
+        <h3>ඔබේ සමස්ත ශේෂය</h3>
+        <p>මුල් තිරය ඔබේ සියලු කණ්ඩායම් එකතු කර පෙන්වයි: <b>සමස්තයක් ලෙස ඔබට ලැබිය යුතු</b> හෝ <b>සමස්තයක් ලෙස ඔබ ගෙවිය යුතු</b>, ඊට පහළින් <b>ඔබට ලැබිය යුතු</b> සහ <b>ඔබ ගෙවිය යුතු</b>. කණ්ඩායමක් විවෘත කිරීමට එය තට්ටු කරන්න.</p>
+        <img class="shot" src="img/home.jpg" alt="සමස්ත ශේෂය සහ කණ්ඩායම් සහිත මුල් තිරය" width="520" height="1161" loading="lazy" decoding="async">
       </div>
     </section>
 
@@ -429,8 +531,29 @@
       </div>
     </section>
 
+    <section class="sec" id="si-budgets">
+      <h2>6. අයවැය</h2>
+      <p>සතියට, මාසයට හෝ වසරට සීමාවක් සකසා, බිල් එක් වන විට එය පිරෙන ආකාරය බලන්න. කණ්ඩායම විවෘත කර <b>අයවැය</b> තට්ටු කරන්න.</p>
+      <div class="card">
+        <h3>අයවැයක් සකසන්න</h3>
+        <ol class="how">
+          <li><span><b>අයවැය</b> තට්ටු කර, මුදලක් සමඟ <b>සතිපතා</b>, <b>මාසික</b> හෝ <b>වාර්ෂික</b> අයවැයක් එක් කරන්න.</span></li>
+          <li><span><b>නැවත සිදුවේ</b> තෝරන්න: සෑම සතියකම, සෑම මාසයකම හෝ සෑම වසරකම, එවිට එය ඉබේම නැවත ආරම්භ වේ. එක් වරක් සඳහා නම් නැවත නොවන ලෙස තෝරන්න.</span></li>
+          <li><span>කැමති නම් <b>අවසාන දිනය</b> සකසන්න. එය නැතිව අයවැය දිගටම පවතී.</span></li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>දැනුම්දීම්</h3>
+        <p><b>පැතිකඩ</b> යටතේ දැනුම්දීම් ක්‍රියාත්මක කරන්න: ඔබ සමඟ බිලක්, ඔබට ගෙවීමක්, ඔබට වාර්තා කළ ගෙවීමක් හෝ තහවුරු කිරීමට මතක් කිරීමක්, ඔබේ ගෙවීම තහවුරු වූ හෝ ලැබී නැති බව, අයවැය ඇඟවීමක්, සහ (හිමිකරුවන්ට) ආරාධනා සබැඳියෙන් කෙනෙක් එක් වූ බව. සංස්කරණ සහ මකා දැමීම් නිහඬය. ඒවා ඔබේ දුරකථන සැකසුම්වල අවහිර කර ඇත්නම් Hawula ඔබට පවසයි.</p>
+      </div>
+      <div class="card">
+        <h3>අයවැය ඉතිහාසය</h3>
+        <p><b>අයවැය ඉතිහාසය</b> මගින් පසුගිය සෑම සතියක්, මාසයක් හෝ වසරක් අයවැයට යටින් හෝ ඉහළින් අවසන් වූ ආකාරය පෙන්වයි. සියල්ල, සතිපතා, මාසික හෝ වාර්ෂික අනුව පෙරන්න.</p>
+      </div>
+    </section>
+
     <section class="sec" id="si-history">
-      <h2>6. ඉතිහාසය සහ සංස්කරණ</h2>
+      <h2>7. ඉතිහාසය සහ සංස්කරණ</h2>
       <div class="card">
         <h3>බිලක් සොයන්න</h3>
         <ol class="how">
@@ -451,10 +574,22 @@
         <h3>කණ්ඩායමකින් ඉවත්වීම, හෝ කෙනෙකු ඉවත් කිරීම</h3>
         <p>ඔබේ ශේෂය බිංදුව වූ පසු කණ්ඩායමකින් ඉවත් විය හැකි නිසා මුලින් පියවන්න. කණ්ඩායමේ ඉතිහාසය අනෙක් අයට රැඳේ, පැරණි බිල්වල ඔබේ නම රැඳේ, පසුව ආරාධනාවකින් නැවත එක්විය හැක. හිමිකරුට කණ්ඩායමේ සාමාජික ලැයිස්තුවෙන් කෙනෙකු ඉවත් කළ හැක. ඔවුන්ගේ පැරණි බිල් රැඳේ.</p>
       </div>
+      <div class="card">
+        <h3>කණ්ඩායම් සටහන්</h3>
+        <p>හැමෝටම පෙනෙන සටහනක් අමුණන්න: හෝටල් වෙන්කිරීමක්, සාප්පු ලැයිස්තුවක්, මතක් කිරීමක්. කණ්ඩායමේ <b>සටහන්</b> විවෘත කර <b>සටහනක් එක් කරන්න</b> තට්ටු කර ලියන්න. එක් එක් සටහනට වර්ණයක් තෝරාගත හැක.</p>
+      </div>
+      <div class="card">
+        <h3>සාමාජිකයින්</h3>
+        <p>කණ්ඩායමේ මෙනුව විවෘත කර <b>සාමාජිකයින්</b> තට්ටු කර කණ්ඩායමේ සිටින්නන් බලන්න. හිමිකරුට මෙතැනින් කෙනෙකු ඉවත් කළ හැක.</p>
+      </div>
+      <div class="card">
+        <h3>ස්ප්‍රෙඩ්ෂීට් එකකට නිර්යාත කරන්න</h3>
+        <p>ඔබේ වාර්තා වෙනත් තැනක අවශ්‍යද? කණ්ඩායමේ <b>නිර්යාත</b> තට්ටු කරන්න (හෝ මෙනුවෙන් <b>ස්ප්‍රෙඩ්ෂීට් (CSV) ලෙස නිර්යාත කරන්න</b> තෝරන්න). Excel හෝ Google Sheets හි විවෘත කළ හැකි CSV ගොනුවක් ලෙස බිල් බෙදාගත හැක.</p>
+      </div>
     </section>
 
     <section class="sec" id="si-account">
-      <h2>7. ඔබේ ගිණුම සහ ආරක්ෂාව</h2>
+      <h2>8. ඔබේ ගිණුම සහ ආරක්ෂාව</h2>
       <div class="card">
         <h3>දැනුම්දීම්</h3>
         <p><b>පැතිකඩ</b> යටතේ, කවුරුන් හෝ ඔබ සමඟ බිලක් එක් කළ විට හෝ ඔබට ආපසු ගෙවූ විට දැනගැනීමට දැනුම්දීම් ක්‍රියාත්මක කරන්න. ඒවා ඔබේ දුරකථන සැකසුම්වල අවහිර කර ඇත්නම් Hawula ඔබට කියයි.</p>
@@ -474,9 +609,9 @@
     </section>
 
     <section class="sec" id="si-faq">
-      <h2>8. නිතර අසන ප්‍රශ්න</h2>
+      <h2>9. නිතර අසන ප්‍රශ්න</h2>
       <details><summary>බිලක් බෙදන්නේ කෙසේද?</summary><p>එය බෙදාගන්නේ කවුරුන්දැයි තෝරා, පසුව ආකාරය තෝරන්න: සමානව, නිශ්චිත මුදල් අනුව, ප්‍රතිශතය අනුව, කොටස් අනුව, හෝ රිසිට්පතේ අයිතම අනුව. ගෙවූ අයට එක් එක් අය කොපමණ ණයදැයි Hawula ගණනය කරයි.</p></details>
-      <details><summary>පියවන්නේ කෙසේද?</summary><p>කණ්ඩායම විවෘත කර පියවන්න තට්ටු කරන්න. සියලු දෙනා පියවීමට අවශ්‍ය අවම ගෙවීම් Hawula පෙන්වයි. ඔබට ගැළපෙන ආකාරයට ගෙවා, ශේෂ යාවත්කාලීන වීමට ගෙවූ බව සලකුණු කරන්න.</p></details>
+      <details><summary>පියවන්නේ කෙසේද?</summary><p>කණ්ඩායම විවෘත කර පියවන්න තට්ටු කරන්න. සියලු දෙනා පියවීමට අවශ්‍ය අවම ගෙවීම් Hawula පෙන්වයි. ඔබට ගැළපෙන ආකාරයට ගෙවා, ගෙව්වා ලෙස සටහන් කරන්න තට්ටු කරන්න. ගෙවීම ලැබූ අය ලැබුණු බව තහවුරු කරන්න තට්ටු කළ විට ශේෂ යාවත්කාලීන වේ.</p></details>
       <details><summary>සංඥා නැතිව බිල් එක් කළ හැකිද?</summary><p>ඔව්. සංඥා නැතිව එක් කළ බිල් සහ ගෙවීම් ඔබේ දුරකථනයේ තබාගෙන, නැවත සම්බන්ධ වූ විගස ඉබේම යවනු ලැබේ.</p></details>
       <details><summary>ආරාධනා සබැඳිය කණ්ඩායම විවෘත කළේ නැත. දැන් කුමක් කරන්නද?</summary><p>ඒ වෙනුවට කේතය ඉල්ලන්න: Hawula විවෘත කර කේතයකින් එක්වන්න තට්ටු කර එය ටයිප් කරන්න. කේතය ක්‍රියා නොකරන්නේ නම්, එය දින 14කට වඩා පැරණි හෝ යළි සකසා ඇති නිසා විය හැක; නව ආරාධනාවක් ඉල්ලන්න.</p></details>
       <details><summary>කණ්ඩායමකට බෙදීම සහ සටහන් කිරීම අතර මාරු විය හැකිද?</summary><p>ඔව්, හිමිකරුට ඕනෑම විටක කණ්ඩායමේ මෙනුවෙන් එය වෙනස් කළ හැක. වෙනසට පෙර එක් කළ බිල් සටහන් වූ ආකාරයෙන්ම රැඳේ.</p></details>
@@ -497,10 +632,20 @@
         <a href="#ta-settle">கணக்கைத் தீர்த்தல்</a>
         <a href="#ta-track">தம்பதிகள் &amp; குடும்பங்கள்</a>
         <a href="#ta-spending">செலவு</a>
+        <a href="#ta-budgets">பட்ஜெட்கள்</a>
         <a href="#ta-history">வரலாறு &amp; திருத்தங்கள்</a>
         <a href="#ta-account">கணக்கு &amp; பாதுகாப்பு</a>
         <a href="#ta-faq">கேள்விகள்</a>
       </nav>
+      <div class="card quick">
+        <h3>விரைவுத் தொடக்கம்</h3>
+        <ol class="how">
+          <li><span>Google மூலம் <b>உள்நுழையுங்கள்</b>. ஒரே தட்டல், படிவங்கள் இல்லை.</span></li>
+          <li><span><b>புதிய குழு</b> என்பதைத் தட்டி, இணைப்பு அல்லது QR குறியீட்டைப் பகிர <b>அழை</b> என்பதைத் தட்டுங்கள்.</span></li>
+          <li><span><b>செலவைச் சேர்</b> என்பதைத் தட்டுங்கள்: எதற்கு, தொகை, யார் செலுத்தினார், யார் பகிர்கிறார்கள்.</span></li>
+          <li><span><b>கணக்கு தீர்</b> என்பதைத் தட்டுங்கள். விரும்பிய வழியில் செலுத்தி, <b>செலுத்தியதாகக் குறி</b> என்பதைத் தட்டுங்கள்; மற்றவர் <b>பெற்றதை உறுதிசெய்</b> என்பதைத் தட்டுவார்.</span></li>
+        </ol>
+      </div>
     </div>
 
     <section class="sec" id="ta-start">
@@ -513,6 +658,7 @@
           <li><span>குழுவின் இருப்புகள் கணக்கிடப்படும் நாணயத்தைத் தேர்ந்தெடுங்கள்.</span></li>
           <li><span>குழு எப்படிச் செயல்படும் என்பதை முடிவு செய்யுங்கள். நண்பர்கள் அல்லது வீட்டில் உள்ளவர்களுக்கு அப்படியே விட்டால் பில்கள் பிரிக்கப்படும். செலவுகளைப் பதிவு செய்ய மட்டும் விரும்பும் தம்பதி அல்லது குடும்பத்துக்கு <b>செலவுகளை மட்டும் பதிவு செய்</b> என்பதை இயக்குங்கள் (<a href="#ta-track">தம்பதிகள் &amp; குடும்பங்கள்</a> பார்க்க).</span></li>
         </ol>
+        <img class="shot" src="img/signin.jpg" alt="Google மூலம் தொடரவும் பொத்தானுடன் Hawula உள்நுழைவுத் திரை" width="520" height="1161" loading="lazy" decoding="async">
       </div>
       <div class="card">
         <h3>மற்றவர்களை அழையுங்கள்</h3>
@@ -521,7 +667,9 @@
           <li><span>WhatsApp, செய்தி, மின்னஞ்சல் போன்ற எந்தச் செயலி மூலமும் அழைப்பைப் பகிருங்கள். அதில் ஓர் இணைப்பும் ஒரு குறியீடும் இருக்கும்.</span></li>
           <li><span>உங்கள் நண்பர் இணைப்பைத் தட்டியதும் Hawula திறந்து குழுவின் பெயருடன் <b>இந்தக் குழுவில் சேர வேண்டுமா?</b> என்று கேட்கும். ஒரே தட்டலில் உள்ளே வந்துவிடுவார்கள். அவர்களிடம் Hawula இன்னும் இல்லையென்றால், இணைப்பு முதலில் Google Play-க்கு அழைத்துச் செல்லும்; நிறுவியதும் நேரடியாகக் குழுவுக்குச் செல்லும்.</span></li>
           <li><span>இணைப்பு இல்லையா? அவர்கள் Hawula-வைத் திறந்து <b>குறியீட்டுடன் சேர்</b> என்பதைத் தட்டி குறியீட்டை உள்ளிடலாம்.</span></li>
+                  <li><span>நேரில் இருக்கிறீர்களா? அழைப்புத் திரையில் உள்ள QR குறியீட்டைக் காட்டுங்கள். அவர்கள் தொலைபேசி கேமராவால் அதை ஸ்கேன் செய்யலாம், அல்லது Hawula-வில் <b>QR குறியீட்டை ஸ்கேன் செய்</b> என்பதைத் தட்டலாம்.</span></li>
         </ol>
+        <img class="shot" src="img/group.jpg" alt="இருப்புகள், கணக்கு தீர், அழை ஆகியவற்றுடன் குழுப் பக்கம்" width="520" height="1161" loading="lazy" decoding="async">
         <p class="tip">ஓர் அழைப்பு 14 நாட்களுக்குச் செல்லுபடியாகும். அது அதிகமாகப் பரவிவிட்டால், குழுவின் மெனுவில் <b>அழைப்பு இணைப்பை மீட்டமை</b> என்பதைத் தேர்ந்தெடுங்கள். பழைய குறியீடு உடனே வேலை செய்யாது; ஏற்கனவே குழுவில் இருப்பவர்கள் அப்படியே இருப்பார்கள்.</p>
       </div>
     </section>
@@ -536,6 +684,7 @@
           <li><span>யார் பகிர்கிறார்கள் என்பதைத் தேர்ந்தெடுங்கள். ஒரு பெயரைத் தட்டி சேர்க்கலாம் அல்லது விலக்கலாம்.</span></li>
           <li><span>சேமி என்பதைத் தட்டுங்கள். அனைவரின் இருப்பும் தானாகவே புதுப்பிக்கப்படும்; மற்றவர்களுக்கு அறிவிப்பு போகும்.</span></li>
         </ol>
+        <img class="shot" src="img/add.jpg" alt="செலவைச் சேர் திரை" width="520" height="1161" loading="lazy" decoding="async">
       </div>
       <div class="card">
         <h3>பிரிக்க நான்கு வழிகள்</h3>
@@ -566,12 +715,23 @@
           <li><span>குழுவைத் திறந்து <b>கணக்கு தீர்</b> என்பதைத் தட்டுங்கள்.</span></li>
           <li><span>அனைவரையும் சமன்செய்யும் குறைந்த கட்டணங்களை Hawula காட்டும்.</span></li>
           <li><span>உங்களுக்கு வசதியான வழியில் செலுத்துங்கள்: பணம், வங்கிப் பரிமாற்றம், அட்டை, ஆன்லைன் கட்டணம். Hawula தானாகப் பணத்தை நகர்த்துவதில்லை.</span></li>
-          <li><span>கட்டணத்தைப் பெற்றவர் இருப்புகள் புதுப்பிக்கப்பட <b>செலுத்தப்பட்டது எனக் குறி</b> என்பதைத் தட்டுவார்.</span></li>
+          <li><span>செலுத்திய பிறகு, செலுத்துபவர் <b>செலுத்தியதாகக் குறி</b> என்பதைத் தட்டுவார். இது பணம் பெற்றவருக்கு ஓர் அறிக்கையை அனுப்பும். இருப்புகள் இன்னும் மாறாது.</span></li>
+          <li><span>பணம் பெற்றவருக்கு அறிவிப்பு வரும். தன் பணம், வங்கி அல்லது கட்டணச் செயலியைச் சரிபார்த்த பிறகு <b>பெற்றதை உறுதிசெய்</b> என்பதைத் தட்டுவார்; அப்போது இருப்புகள் புதுப்பிக்கப்படும். வரவில்லை என்றால் <b>பெறவில்லை</b> என்பதைத் தட்டி காரணத்தை எழுதலாம்.</span></li>
         </ol>
+        <img class="shot" src="img/settle.jpg" alt="கணக்கு தீர் திரை" width="520" height="1161" loading="lazy" decoding="async">
       </div>
       <div class="card">
         <h3>யார் யாருக்குத் தர வேண்டும் என நேரடியாகப் பார்க்க வேண்டுமா?</h3>
         <p>குழுவின் மெனுவைத் திறந்து <b>கடன்களை எளிதாக்கு</b> என்பதை அணையுங்கள். அப்போது கணக்கு தீர் என்பது மற்றவர்கள் வழியாகச் செல்லும் குறுக்குவழி இல்லாமல், யார் யாருக்குத் தர வேண்டும் என்பதை அப்படியே காட்டும்.</p>
+      </div>
+      <div class="card">
+        <h3>நினைவூட்டல்களும் திருத்தங்களும்</h3>
+        <p>யாராவது உறுதிசெய்யக் காத்திருக்கிறீர்களா? <b>நினைவூட்டல் அனுப்பு</b> என்பதைத் தட்டுங்கள். தவறுதலாகப் புகாரளித்தீர்களா? செலுத்தியவர் <b>அறிக்கையை ரத்து செய்</b> என்பதைத் தட்டலாம். யாராவது புகாரளிக்காமல் உங்களுக்குச் செலுத்தியிருந்தால், <b>பெற்றதாகக் குறி</b> மூலம் நீங்களே பதிவு செய்யலாம்.</p>
+      </div>
+      <div class="card">
+        <h3>உங்கள் மொத்த இருப்பு</h3>
+        <p>முகப்புத் திரை உங்கள் எல்லாக் குழுக்களையும் கூட்டிக் காட்டும்: <b>மொத்தத்தில் உங்களுக்குத் திரும்பக் கிடைக்க வேண்டியது</b> அல்லது <b>மொத்தத்தில் நீங்கள் தர வேண்டியது</b>, அதன் கீழே <b>உங்களுக்கு வர வேண்டியது</b> மற்றும் <b>நீங்கள் தர வேண்டியது</b>. ஒரு குழுவைத் திறக்க அதைத் தட்டுங்கள்.</p>
+        <img class="shot" src="img/home.jpg" alt="மொத்த இருப்பும் குழுக்களும் உள்ள முகப்புத் திரை" width="520" height="1161" loading="lazy" decoding="async">
       </div>
     </section>
 
@@ -626,8 +786,29 @@
       </div>
     </section>
 
+    <section class="sec" id="ta-budgets">
+      <h2>6. பட்ஜெட்கள்</h2>
+      <p>வாரம், மாதம் அல்லது ஆண்டுக்கு ஒரு வரம்பை அமைத்து, பில்கள் சேரும்போது அது நிரம்புவதைப் பாருங்கள். குழுவைத் திறந்து <b>பட்ஜெட்கள்</b> என்பதைத் தட்டுங்கள்.</p>
+      <div class="card">
+        <h3>பட்ஜெட்டை அமையுங்கள்</h3>
+        <ol class="how">
+          <li><span><b>பட்ஜெட்கள்</b> என்பதைத் தட்டி, தொகையுடன் <b>வாராந்திர</b>, <b>மாதாந்திர</b> அல்லது <b>வருடாந்திர</b> பட்ஜெட்டைச் சேருங்கள்.</span></li>
+          <li><span><b>மீண்டும் நிகழ்வு</b> என்பதைத் தேர்ந்தெடுங்கள்: ஒவ்வொரு வாரமும், ஒவ்வொரு மாதமும் அல்லது ஒவ்வொரு ஆண்டும், அது தானாக மீண்டும் தொடங்கும். ஒருமுறை மட்டும் என்றால் மீண்டும் வராது எனத் தேர்ந்தெடுங்கள்.</span></li>
+          <li><span>விரும்பினால் <b>கடைசி நாள்</b> அமையுங்கள். அது இல்லாமல் பட்ஜெட் தொடரும்.</span></li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>அறிவிப்புகள்</h3>
+        <p><b>சுயவிவரம்</b> என்பதில் அறிவிப்புகளை இயக்குங்கள்: உங்களுடன் ஒரு பில், உங்களுக்கு ஒரு கட்டணம், உங்களுக்குப் புகாரளிக்கப்பட்ட கட்டணம் அல்லது உறுதிசெய்யும்படி நினைவூட்டல், உங்கள் கட்டணம் உறுதியானது அல்லது பெறப்படவில்லை என்பது, பட்ஜெட் எச்சரிக்கை, மற்றும் (உரிமையாளர்களுக்கு) அழைப்பு இணைப்பு மூலம் ஒருவர் சேர்ந்தது. திருத்தங்களும் நீக்கங்களும் அமைதியாக இருக்கும். அவை உங்கள் தொலைபேசி அமைப்புகளில் தடுக்கப்பட்டிருந்தால் Hawula உங்களுக்குச் சொல்லும்.</p>
+      </div>
+      <div class="card">
+        <h3>பட்ஜெட் வரலாறு</h3>
+        <p><b>பட்ஜெட் வரலாறு</b> கடந்த ஒவ்வொரு வாரமும், மாதமும் அல்லது ஆண்டும் பட்ஜெட்டுக்குள் அல்லது மேல் எப்படி முடிந்தது என்பதைக் காட்டும். அனைத்தும், வாராந்திர, மாதாந்திர அல்லது வருடாந்திரம் என வடிகட்டலாம்.</p>
+      </div>
+    </section>
+
     <section class="sec" id="ta-history">
-      <h2>6. வரலாறும் திருத்தங்களும்</h2>
+      <h2>7. வரலாறும் திருத்தங்களும்</h2>
       <div class="card">
         <h3>ஒரு பில்லைக் கண்டுபிடியுங்கள்</h3>
         <ol class="how">
@@ -648,10 +829,22 @@
         <h3>குழுவிலிருந்து விலகுதல், அல்லது ஒருவரை நீக்குதல்</h3>
         <p>உங்கள் இருப்பு பூஜ்ஜியமானதும் குழுவிலிருந்து விலகலாம்; எனவே முதலில் கணக்கைத் தீர்த்துக்கொள்ளுங்கள். குழுவின் வரலாறு மற்றவர்களுக்கு அப்படியே இருக்கும், பழைய பில்களில் உங்கள் பெயர் இருக்கும், பிறகு அழைப்பு மூலம் மீண்டும் சேரலாம். உரிமையாளர் குழுவின் உறுப்பினர் பட்டியலிலிருந்து ஒருவரை நீக்கலாம். அவர்களின் பழைய பில்கள் இருக்கும்.</p>
       </div>
+      <div class="card">
+        <h3>குழுக் குறிப்புகள்</h3>
+        <p>எல்லோரும் பார்க்கும் ஒரு குறிப்பை இணையுங்கள்: ஹோட்டல் முன்பதிவு, வாங்கும் பட்டியல், நினைவூட்டல். குழுவின் <b>குறிப்புகள்</b> என்பதைத் திறந்து <b>குறிப்பைச் சேர்</b> என்பதைத் தட்டி எழுதுங்கள். ஒவ்வொன்றுக்கும் ஒரு நிறத்தைத் தேர்ந்தெடுக்கலாம்.</p>
+      </div>
+      <div class="card">
+        <h3>உறுப்பினர்கள்</h3>
+        <p>குழுவின் மெனுவைத் திறந்து <b>உறுப்பினர்கள்</b> என்பதைத் தட்டி குழுவில் யார் இருக்கிறார்கள் எனப் பாருங்கள். உரிமையாளர் இங்கிருந்து ஒருவரை நீக்கலாம்.</p>
+      </div>
+      <div class="card">
+        <h3>விரிதாளுக்கு ஏற்றுமதி</h3>
+        <p>உங்கள் பதிவுகள் வேறெங்கும் தேவையா? குழுவில் <b>ஏற்றுமதி</b> என்பதைத் தட்டுங்கள் (அல்லது மெனுவில் <b>விரிதாளாக (CSV) ஏற்றுமதி செய்</b> என்பதைத் தேர்ந்தெடுங்கள்). Excel அல்லது Google Sheets-ல் திறக்கக்கூடிய CSV கோப்பாக பில்களைப் பகிரலாம்.</p>
+      </div>
     </section>
 
     <section class="sec" id="ta-account">
-      <h2>7. உங்கள் கணக்கும் பாதுகாப்பும்</h2>
+      <h2>8. உங்கள் கணக்கும் பாதுகாப்பும்</h2>
       <div class="card">
         <h3>அறிவிப்புகள்</h3>
         <p><b>சுயவிவரம்</b> என்பதில், ஒருவர் உங்களுடன் பில்லைச் சேர்க்கும்போதோ உங்களுக்குத் திருப்பிச் செலுத்தும்போதோ தெரிந்துகொள்ள அறிவிப்புகளை இயக்குங்கள். உங்கள் தொலைபேசி அமைப்புகளில் அவை தடுக்கப்பட்டிருந்தால் Hawula சொல்லும்.</p>
@@ -671,9 +864,9 @@
     </section>
 
     <section class="sec" id="ta-faq">
-      <h2>8. அடிக்கடி கேட்கப்படும் கேள்விகள்</h2>
+      <h2>9. அடிக்கடி கேட்கப்படும் கேள்விகள்</h2>
       <details><summary>ஒரு பில் எப்படிப் பிரிக்கப்படுகிறது?</summary><p>யார் பகிர்கிறார்கள் என்று தேர்ந்தெடுத்து, பிறகு எப்படி என்று தேர்ந்தெடுங்கள்: சமமாக, சரியான தொகைகளாக, சதவீதமாக, பங்குகளாக, அல்லது ரசீதில் உள்ள பொருட்களின்படி. செலுத்தியவருக்கு ஒவ்வொருவரும் எவ்வளவு தர வேண்டும் என்பதை Hawula கணக்கிடும்.</p></details>
-      <details><summary>கணக்கை எப்படித் தீர்ப்பது?</summary><p>குழுவைத் திறந்து கணக்கு தீர் என்பதைத் தட்டுங்கள். அனைவரையும் சமன்செய்யும் குறைந்த கட்டணங்களை Hawula காட்டும். உங்களுக்கு வசதியான வழியில் செலுத்தி, இருப்புகள் புதுப்பிக்கப்பட செலுத்தப்பட்டது எனக் குறியுங்கள்.</p></details>
+      <details><summary>கணக்கை எப்படித் தீர்ப்பது?</summary><p>குழுவைத் திறந்து கணக்கு தீர் என்பதைத் தட்டுங்கள். அனைவரையும் சமன்செய்யும் குறைந்த கட்டணங்களை Hawula காட்டும். உங்களுக்கு வசதியான வழியில் செலுத்தி, செலுத்தியதாகக் குறி என்பதைத் தட்டுங்கள். பணம் பெற்றவர் பெற்றதை உறுதிசெய் என்பதைத் தட்டியதும் இருப்புகள் புதுப்பிக்கப்படும்.</p></details>
       <details><summary>சிக்னல் இல்லாமல் பில்களைச் சேர்க்கலாமா?</summary><p>ஆம். சிக்னல் இல்லாமல் சேர்த்த பில்களும் கட்டணங்களும் உங்கள் தொலைபேசியில் வைக்கப்பட்டு, மீண்டும் இணைந்ததும் தானாக அனுப்பப்படும்.</p></details>
       <details><summary>அழைப்பு இணைப்பு குழுவைத் திறக்கவில்லை. இப்போது என்ன செய்வது?</summary><p>அதற்குப் பதிலாக குறியீட்டைக் கேளுங்கள்: Hawula-வைத் திறந்து குறியீட்டுடன் சேர் என்பதைத் தட்டி உள்ளிடுங்கள். குறியீடு வேலை செய்யவில்லை என்றால், அது 14 நாட்களுக்கு மேல் பழையதாகவோ மீட்டமைக்கப்பட்டதாகவோ இருக்கலாம்; புதிய அழைப்பைக் கேளுங்கள்.</p></details>
       <details><summary>ஒரு குழு பிரிப்பதற்கும் பதிவு செய்வதற்கும் இடையே மாற முடியுமா?</summary><p>ஆம், உரிமையாளர் எப்போது வேண்டுமானாலும் குழுவின் மெனுவிலிருந்து மாற்றலாம். மாற்றத்துக்கு முன் சேர்த்த பில்கள் பதிவான விதத்திலேயே இருக்கும்.</p></details>
@@ -691,6 +884,8 @@
     <span><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../delete-account/">Delete account</a></span>
   </div>
 </footer>
+
+<a class="totop" href="#" aria-label="Back to top">&uarr;</a>
 
 <script>
   (function () {
