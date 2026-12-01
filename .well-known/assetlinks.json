@@ -1,0 +1,14 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "lk.hawula.hawula",
+      "sha256_cert_fingerprints": [
+        "2B:52:A4:3D:79:06:18:4B:67:2D:8E:1C:D5:D7:9E:3D:AC:75:4A:75:2F:54:4D:2C:42:87:E0:B0:7E:71:D1:B1",
+        "3B:A8:97:6C:00:45:1B:DF:DF:3C:F0:DD:B8:11:DD:0B:C9:28:8F:2B:FB:8A:34:58:50:40:E1:AF:D7:86:F2:44",
+        "12:FA:A0:ED:D5:C1:C1:3C:3F:72:4B:5B:06:79:1A:4D:81:49:3C:BD:5D:92:61:8B:65:80:38:CB:0C:93:C7:96"
+      ]
+    }
+  }
+]

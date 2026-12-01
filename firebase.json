@@ -1,0 +1,44 @@
+{
+  "hosting": [
+    {
+      "site": "hawula",
+      "public": ".",
+      "ignore": [
+        "firebase.json",
+        ".firebaserc",
+        ".gitignore",
+        ".git/**",
+        ".firebase/**",
+        "README.md",
+        "**/node_modules/**"
+      ],
+      "rewrites": [{ "source": "/join/**", "destination": "/join/index.html" }],
+      "headers": [
+        {
+          "source": "/.well-known/assetlinks.json",
+          "headers": [{ "key": "Content-Type", "value": "application/json" }]
+        }
+      ]
+    },
+    {
+      "site": "hawula-b4319",
+      "public": ".",
+      "ignore": [
+        "firebase.json",
+        ".firebaserc",
+        ".gitignore",
+        ".git/**",
+        ".firebase/**",
+        "README.md",
+        "**/node_modules/**"
+      ],
+      "rewrites": [{ "source": "/join/**", "destination": "/join/index.html" }],
+      "headers": [
+        {
+          "source": "/.well-known/assetlinks.json",
+          "headers": [{ "key": "Content-Type", "value": "application/json" }]
+        }
+      ]
+    }
+  ]
+}

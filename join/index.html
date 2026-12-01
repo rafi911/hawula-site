@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Join a group on Hawula</title>
+  <meta name="description" content="You've been invited to share expenses on Hawula.">
+  <style>
+    :root { --blue:#2563EB; --ink:#0F172A; --muted:#64748B; --bg:#F8FAFC; --card:#fff; }
+    @media (prefers-color-scheme: dark) {
+      :root { --ink:#F1F5F9; --muted:#94A3B8; --bg:#0B1220; --card:#131C2E; }
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+           padding:16px; background:var(--bg); color:var(--ink);
+           font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    main { width:100%; max-width:420px; background:var(--card); border-radius:20px;
+           padding:32px 24px; text-align:center; box-shadow:0 4px 24px rgba(0,0,0,.08); }
+    h1 { font-size:1.5rem; margin:0 0 8px; }
+    p  { color:var(--muted); line-height:1.5; margin:0 0 20px; }
+    .code { display:inline-block; font-weight:800; letter-spacing:3px; font-size:1.25rem;
+            padding:10px 18px; border-radius:12px; background:rgba(37,99,235,.1); color:var(--blue);
+            margin-bottom:24px; }
+    a.btn { display:block; padding:16px; border-radius:28px; font-weight:700; font-size:1rem;
+            text-decoration:none; margin-bottom:12px; }
+    a.primary { background:var(--blue); color:#fff; }
+    a.secondary { border:2px solid var(--blue); color:var(--blue); }
+    small { color:var(--muted); display:block; margin-top:8px; line-height:1.4; }
+    [hidden] { display:none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>You're invited to Hawula</h1>
+    <p>Someone wants to share expenses with you in a group.</p>
+    <div class="code" id="code" hidden></div>
+
+    <a class="btn primary" id="install" href="#">Get Hawula on Google Play</a>
+    <a class="btn secondary" id="open" href="#" hidden>Already installed? Open in the app</a>
+
+    <small id="after">After installing, open Hawula and you'll be taken straight to the group.</small>
+    <small id="desktop" hidden>Open this link on your Android phone to join.</small>
+  </main>
+  <script>
+    (function () {
+      var PACKAGE = "lk.hawula.hawula";
+      var parts = location.pathname.split("/").filter(Boolean);
+      var code = parts[0] === "join" && /^[A-Za-z0-9]{4,32}$/.test(parts[1] || "") ? parts[1] : "";
+      var isAndroid = /android/i.test(navigator.userAgent);
+
+      // The Play Store hands this back to the app after install; the app
+      // reads "invite=<code>" and offers to join.
+      var referrer = code ? "&referrer=" + encodeURIComponent("invite=" + code) : "";
+      var store = "https://play.google.com/store/apps/details?id=" + PACKAGE + referrer;
+      document.getElementById("install").href = store;
+
+      if (code) {
+        var el = document.getElementById("code");
+        el.textContent = code.toLowerCase();
+        el.hidden = false;
+        document.getElementById("open").href =
+          "intent://" + location.host + "/join/" + encodeURIComponent(code) +
+          "#Intent;scheme=https;package=" + PACKAGE +
+          ";S.browser_fallback_url=" + encodeURIComponent(store) + ";end";
+      }
+      if (isAndroid) {
+        document.getElementById("open").hidden = false;
+      } else {
+        document.getElementById("desktop").hidden = false;
+        document.getElementById("after").hidden = true;
+      }
+    })();
+  </script>
+</body>
+</html>
